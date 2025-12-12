@@ -93,13 +93,11 @@ const router = express.Router();
 
 // GET → Webhook verification
 router.get("/webhook", (req, res) => {
-  const mode = req.query["hub.mode"];
-  const token = req.query["hub.verify_token"];
-  const challenge = req.query["hub.challenge"];
+  const token = req.query["verify_token"];
 
-  if (mode && token === process.env.INSTAGRAM_VERIFY_TOKEN) {
+  if (token === process.env.INSTAGRAM_VERIFY_TOKEN) {
     console.log("Webhook verified!");
-    return res.status(200).send(challenge); 
+    return res.status(200).send("challenge"); 
   }
 
   return res.status(403).send("Verification failed");
